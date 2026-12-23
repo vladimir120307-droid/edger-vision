@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edger-vision"
+description = "Finds the edges of a sawn board in camera images, picks the cuts worth the most and sends them to a PLC"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Cyber_Lord" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "opencv-python-headless>=4.10"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pymodbus>=3.11,<3.12", "ruff>=0.14"]
+
+[project.scripts]
+edger-vision = "edger_vision.cli:main"
+
+[tool.hatch.version]
+path = "edger_vision/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["edger_vision"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905", "E741"]
