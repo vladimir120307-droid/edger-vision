@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edger-vision: camera picks the best cuts for a sawn board</title>
+<meta name="description" content="Two cameras look down on a sawn board. The program finds the edges to a fraction of a millimetre and chooses the cuts worth the most.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 23 8 9h16l5 14z' fill='%23d8b37f'/%3E%3Cpath d='M12 5v22M20 5v22' stroke='%23ff5b1f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>edger-vision</h1>
+  <p id="which"></p>
+  <ul id="lights"></ul>
+  <div class="buttons">
+    <button id="run" type="button"></button>
+    <button id="next" type="button">Next board</button>
+  </div>
+</header>
+
+<p id="intro" hidden>A simulated sawmill. Two cameras look down on a board fresh from the log, with bark edges still on. The program finds the part with straight edges, picks the pieces worth the most and tells the saw where to cut. Change a price below and watch the cuts move.</p>
+
+<figure id="stage">
+  <canvas id="board" tabindex="0" aria-label="The board from above with the chosen cuts"></canvas>
+  <p id="alarm" role="alert" hidden></p>
+</figure>
+
+<main>
+  <section id="cuts">
+    <h2>Cuts</h2>
+    <p class="worth"><strong id="value"></strong> <span id="versus"></span></p>
+    <table>
+      <thead><tr><th>Piece</th><th class="n">Length</th><th class="n">Worth</th></tr></thead>
+      <tbody id="pieces"></tbody>
+    </table>
+  </section>
+  <section id="through">
+    <h2>End view <span id="place"></span></h2>
+    <canvas id="slice" aria-label="Section through the board"></canvas>
+  </section>
+  <section id="plc">
+    <h2>Sent to the PLC</h2>
+    <dl id="telegram"></dl>
+  </section>
+
+  <section id="list">
+    <div class="bar">
+      <h2>Cutting list</h2>
+      <p id="busy" role="status"></p>
+      <button id="reset" type="button" hidden>Undo changes</button>
+      <button id="all" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Product</th><th>Lengths, m</th><th>Wane allowed</th><th class="n">€ per m³</th><th class="n">Needed</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="saw">
+    <h2>Saw</h2>
+    <label>Kerf, mm <input id="kerf" type="number" min="1" max="10" step="0.1"></label>
+    <label>Blades <input id="blades" type="number" min="2" max="6" step="1"></label>
+    <label>Turn the board by up to, ° <input id="turn" type="number" min="0" max="1.5" step="0.1"></label>
+    <label>Spare at each edge, mm <input id="margin" type="number" min="0" max="5" step="0.1"></label>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
