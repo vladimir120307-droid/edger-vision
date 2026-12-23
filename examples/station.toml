@@ -1,0 +1,36 @@
+# Settings for `edger-vision run`. Paths are relative to this file.
+
+[files]
+calibration = "calibration.json"   # made by `edger-vision calibrate`
+cutting_list = "cutting_list.csv"  # name, thickness, width, lengths, price per m³, wane rule, pieces needed
+
+[devices]                          # file:function, see devices.py
+cameras = "devices:cameras"
+laser = "devices:laser"
+
+[plc]
+protocol = "modbus"                # or "tcp"
+host = "127.0.0.1"
+port = 1502
+
+[screen]
+port = 8765
+
+[machine]
+kerf = 4.0                         # mm
+blades = 5                         # 6 at most
+gap = 40.0                         # mm, smallest distance between two blades
+turn = 0.8                         # degrees the positioners may turn the board, each way
+trim = 10.0                        # mm lost at each end
+margin = 0.5                       # mm kept between a piece and the measured edge
+stations = [600.0, 3000.0]         # x of the two positioners
+# fixed = -150.0                   # y of the lowest blade, if that one cannot move
+
+[layout]                           # mm. x runs along the board, y across it, z up from the chains
+x = [0.0, 4200.0]
+y = [-300.0, 300.0]
+seams = [2100.0]                   # where one camera takes over from the next
+lamp_y = 900.0                     # light bars at -900 and +900
+lamp_z = 700.0
+chains = [300.0, 1020.0, 1740.0, 2460.0, 3180.0, 3900.0]
+chain_width = 70.0
