@@ -35,7 +35,9 @@ class SimPlc:
             except OSError:
                 return
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            self.peer = sock
+            with self.news:
+                self.peer = sock
+                self.news.notify_all()
             serve = self._modbus if self.protocol == "modbus" else self._telegrams
             threading.Thread(target=self._until_closed, args=(serve, sock), daemon=True).start()
 
@@ -60,6 +62,9 @@ class SimPlc:
                 words = tg.registers(data)
                 self.registers[FROM_PLC : FROM_PLC + len(words)] = words
             else:
+                # The PC may have connected a moment ago and not be accepted yet.
+                if not self.news.wait_for(lambda: self.peer, timeout):
+                    return None
                 self.peer.sendall(struct.pack(">2sBB", b"EV", TcpLink.TRIGGER, 0) + data)
             self.news.wait_for(lambda: self.answer is not None, timeout)
             return self.answer
